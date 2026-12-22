@@ -125,7 +125,11 @@
 
 /* Keeps the menu and the words over the film readable. */
 .film-shade {
+  background: linear-gradient(to top, rgba(34, 27, 24, 0.78), rgba(34, 27, 24, 0.46) 26%, rgba(34, 27, 24, 0) 56%);
+}
+/* Lighter, for the opening: only behind the menu and the headline. */
+.dusk-shade {
   background:
-    linear-gradient(to bottom, rgba(34, 27, 24, 0.55), rgba(34, 27, 24, 0) 22%),
-    linear-gradient(to top, rgba(34, 27, 24, 0.82), rgba(34, 27, 24, 0.5) 26%, rgba(34, 27, 24, 0) 58%);
+    linear-gradient(to bottom, rgba(40, 32, 48, 0.62), rgba(40, 32, 48, 0.4) 8%, rgba(40, 32, 48, 0) 20%),
+    linear-gradient(to top, rgba(40, 32, 40, 0.68), rgba(40, 32, 40, 0.34) 24%, rgba(40, 32, 40, 0) 44%);
 }

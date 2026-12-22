@@ -58,7 +58,7 @@ export default function Header({ overlay }) {
   return (
     <header className={`sticky top-0 z-30 transition-colors duration-300 ${overlay ? '-mb-16 md:-mb-18' : ''} ${light ? 'text-white' : 'text-ink'}`}>
       <div className={`relative z-10 ${light || open ? '' : 'glass'}`}>
-        <div className="page flex h-16 items-center justify-between gap-3 md:h-18 md:gap-6 xl:max-w-[1440px]">
+        <div className="page flex h-16 items-center justify-between gap-3 md:h-18 md:gap-6">
           <Link to="/" className="mr-auto flex shrink-0 items-center gap-3">
             {light ? (
               <>
@@ -73,7 +73,7 @@ export default function Header({ overlay }) {
             {LOCATIONS.map((l) => <a key={l.id} href={`tel:${l.tel}`} className="flex justify-between gap-3 hover:opacity-65"><span>{l.name}</span><span>{l.phone}</span></a>)}
           </p>
           <span aria-hidden="true" className="hidden h-8 w-px bg-current opacity-25 md:block" />
-          <nav aria-label="Main" className="hidden items-center gap-5 text-[0.95rem] whitespace-nowrap xl:flex min-[90rem]:gap-6.5">
+          <nav aria-label="Main" className="hidden items-center gap-5 text-[0.95rem] whitespace-nowrap xl:flex">
             {NAV.map(([to, label]) => <NavLink key={to} to={to} className={nav}>{label}</NavLink>)}
             <MoreMenu links={EXTRA} />
             {count > 0 && <NavLink to="/bag" className={nav}>Bag ({count})</NavLink>}

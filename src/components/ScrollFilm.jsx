@@ -20,15 +20,18 @@ import { makeScreen } from '../lib/filmScreen.js'
  * Only a few frames around the current one are kept decoded, so memory stays
  * low on phones.
  *
- * film    { dir, count, motion }: public/<dir>/{wide,tall}/000.webp and up,
- *         plus motion.webp. Tall frames are used when the window is taller
- *         than it is wide.
- * pace    [scroll, film] pairs from 0 to 1. Flat stretches are where text is read.
+ * film    { dir, wide, tall }. Each of the two has { count, pace, motion } and
+ *         its pictures in public/<dir>/{wide,tall}: 000.webp and up, plus
+ *         motion.webp. Tall is used when the window is taller than it is wide.
+ *         pace is [scroll, film] pairs from 0 to 1; flat stretches are where
+ *         text is read.
  * screens how many windows of scrolling the whole film takes.
  * beats   [{ from, to, className, content }] text, by scroll position. Leave
- *         out `to` for text that stays until the film scrolls away.
+ *         out `to` for text that stays until the film scrolls away. `clear`
+ *         skips the usual darkening, for a beat that brings its own.
  */
-const AHEAD = 10
+const AHEAD = 8
+const KEEP = AHEAD + 4
 
 const clamp = (v) => Math.min(1, Math.max(0, v))
 const ease = (t) => t * t * (3 - 2 * t)
@@ -66,7 +69,7 @@ function loadOrder(count) {
 
 const isTall = () => window.innerHeight > window.innerWidth
 
-export default function ScrollFilm({ film, pace, screens = 5, beats, label }) {
+export default function ScrollFilm({ film, screens = 5, beats, label }) {
   const wrap = useRef(null)
   const canvas = useRef(null)
   const shade = useRef(null)
@@ -87,9 +90,10 @@ export default function ScrollFilm({ film, pace, screens = 5, beats, label }) {
     const box = wrap.current
     const view = canvas.current
     const shape = tall ? 'tall' : 'wide'
-    const screen = makeScreen(view, film.motion[shape])
-    const follow = makePace(pace)
-    const { count } = film
+    const cut = film[shape]
+    const screen = makeScreen(view, cut.motion)
+    const follow = makePace(cut.pace)
+    const { count } = cut
 
     const blobs = new Array(count)
     const bitmaps = new Map()
@@ -144,7 +148,7 @@ export default function ScrollFilm({ film, pace, screens = 5, beats, label }) {
       decoding.add(i)
       createImageBitmap(blobs[i])
         .then((b) => {
-          if (stop.signal.aborted || Math.abs(i - filmAt) > AHEAD * 3) b.close()
+          if (stop.signal.aborted || Math.abs(i - filmAt) > KEEP) b.close()
           else bitmaps.set(i, b)
         })
         .catch(() => {})
@@ -191,7 +195,7 @@ export default function ScrollFilm({ film, pace, screens = 5, beats, label }) {
         decode(at - d)
       }
       for (const [i, b] of bitmaps) {
-        if (Math.abs(i - at) > AHEAD * 3) {
+        if (Math.abs(i - at) > KEEP) {
           b.close()
           bitmaps.delete(i)
           screen.forget(i)
@@ -216,19 +220,19 @@ export default function ScrollFilm({ film, pace, screens = 5, beats, label }) {
       }
 
       let words = 0
-      beats.forEach(({ from, to }, i) => {
+      beats.forEach(({ from, to, clear }, i) => {
         const el = texts.current[i]
         if (!el) return
         const enter = from <= 0 ? 1 : ease(clamp((now - from) / 0.05))
         const leave = to ? ease(clamp((now - to) / 0.06)) : 0
         const shown = enter * (1 - leave)
-        words = Math.max(words, shown)
+        if (!clear) words = Math.max(words, shown)
         el.style.opacity = shown.toFixed(3)
         el.style.transform = `translate3d(0, ${((1 - enter) * 18 - leave * 14).toFixed(1)}px, 0)`
         el.style.visibility = shown < 0.02 ? 'hidden' : 'visible'
       })
       // The picture is only darkened while there are words on it.
-      shade.current.style.opacity = (0.15 + 0.85 * words).toFixed(3)
+      shade.current.style.opacity = words.toFixed(3)
     }
 
     // Only runs while the film is on screen.
@@ -264,7 +268,7 @@ export default function ScrollFilm({ film, pace, screens = 5, beats, label }) {
         <img src={src(0)} alt="" fetchPriority="high" className="absolute inset-0 size-full object-cover" />
         {/* a fresh canvas for each shape, as one can't change graphics context */}
         <canvas key={tall ? 'tall' : 'wide'} ref={canvas} aria-hidden="true" className="absolute inset-0 size-full opacity-0" />
-        <div ref={shade} aria-hidden="true" className="film-shade absolute inset-0" />
+        <div ref={shade} aria-hidden="true" className="film-shade absolute inset-0 opacity-0" />
         <div className="absolute inset-x-0 top-0 h-svh">
           {shown.map((b, i) => (
             <div
