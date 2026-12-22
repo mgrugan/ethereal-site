@@ -22,7 +22,7 @@ export const EXTRA = [
 const ext = { target: '_blank', rel: 'noreferrer' }
 
 /** Stays at the top of the screen. On the home page it starts clear, over the film, and turns
-    peach once the page moves. */
+    to frosted glass once the page moves. */
 export default function Header({ overlay }) {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
@@ -57,7 +57,7 @@ export default function Header({ overlay }) {
   const nav = ({ isActive }) => `py-2 ${isActive ? 'link-line' : 'hover:opacity-65'}`
   return (
     <header className={`sticky top-0 z-30 transition-colors duration-300 ${overlay ? '-mb-16 md:-mb-18' : ''} ${light ? 'text-white' : 'text-ink'}`}>
-      <div className={`relative z-10 transition-colors duration-300 ${light || (overlay && open) ? '' : 'bg-peach'}`}>
+      <div className={`relative z-10 ${light || open ? '' : 'glass'}`}>
         <div className="page flex h-16 items-center justify-between gap-3 md:h-18 md:gap-6 xl:max-w-[1440px]">
           <Link to="/" className="mr-auto flex shrink-0 items-center gap-3">
             {light ? (

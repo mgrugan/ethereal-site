@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Colors from the clinic's current website: peach header, copper buttons and
+/* Colors from the clinic's current website: peach footer, copper buttons and
    logo, gold accents, near-black text on white. Copper is a little deeper on
    buttons (--color-copper-deep) so white words on it are easy to read. */
 @theme {
@@ -40,6 +40,14 @@
   padding-bottom: 3px;
   transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
   &:hover { background-size: 35% 1px; }
+}
+
+/* The header once the page moves: frosted white, so words on it stay readable. */
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow: 0 1px 0 rgba(34, 34, 34, 0.07);
 }
 
 /* Buttons: slim, flat and quiet. The invisible ::after keeps them easy to tap. */
