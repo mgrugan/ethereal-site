@@ -80,38 +80,38 @@ export default function Header({ overlay }) {
             {count > 0 && <NavLink to="/bag" className={nav}>Bag ({count})</NavLink>}
             <a href={LINKS.book} {...ext} className="btn btn-small">Book now</a>
           </nav>
-          <button type="button" className="-mr-3 min-h-11 px-3 xl:hidden" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
+          <button type="button" className="-mr-3 min-h-11 px-3 font-display text-[1.0625rem] xl:hidden" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
             {open ? 'Close' : 'Menu'}
           </button>
         </div>
       </div>
 
       {open && (
-        <div id="menu" className="fade-in fixed inset-0 flex flex-col justify-between overflow-y-auto bg-white px-5 pt-22 pb-7 xl:hidden">
+        <div id="menu" className="fade-in fixed inset-0 flex flex-col justify-between gap-4 overflow-y-auto bg-white px-5 pt-20 pb-5 font-display text-[1.0625rem] leading-snug xl:hidden">
           <div>
             <nav aria-label="Main" className="flex flex-col">
               {NAV.map(([to, label]) => (
-                <Link key={to} to={to} onClick={() => setOpen(false)} className="py-1.5 font-display text-[2rem] leading-tight">{label}</Link>
+                <Link key={to} to={to} onClick={() => setOpen(false)} className="py-1.5 text-2xl leading-tight">{label}</Link>
               ))}
             </nav>
-            <nav aria-label="More" className="mt-5 grid grid-cols-2 gap-x-4 border-t border-copper pt-4 text-lg [&>*]:py-1.5">
+            <nav aria-label="More" className="mt-3 grid grid-cols-2 gap-x-4 border-t border-ink/15 pt-3 [&>*]:py-2">
               <a href={LINKS.rewards} {...ext}>Rewards</a>
               {EXTRA.map(([to, label]) => <Link key={to} to={to} onClick={() => setOpen(false)}>{label}</Link>)}
               {count > 0 && <Link to="/bag" onClick={() => setOpen(false)}>Bag ({count})</Link>}
             </nav>
           </div>
-          <div className="mt-8">
+          <div className="border-t border-ink/15 pt-5">
             <a href={LINKS.book} {...ext} className="btn w-full"><Mark name="book" />Book an appointment</a>
-            <div className="mt-5 grid grid-cols-2 gap-x-4 text-[0.95rem]">
+            <div className="mt-3 grid grid-cols-2 gap-x-4">
               {LOCATIONS.map((l) => (
-                <a key={l.id} href={`tel:${l.tel}`} className="py-1">
+                <a key={l.id} href={`tel:${l.tel}`} className="py-2">
                   {l.name}
                   <br />
                   <span className="text-soft">{l.phone}</span>
                 </a>
               ))}
             </div>
-            <WhatsApp className="mt-3 py-1">Message us on WhatsApp</WhatsApp>
+            <WhatsApp className="py-2">Message us on WhatsApp</WhatsApp>
           </div>
         </div>
       )}

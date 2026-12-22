@@ -26,7 +26,8 @@ const BEATS = [
     from: 0,
     to: 0.13,
     clear: true,
-    className: `${beatBase} dusk-shade`,
+    className: beatBase,
+    shade: 'dusk-shade',
     content: (
       <div className="page flex flex-col gap-7 md:flex-row md:items-end md:justify-between">
         <h1 className="max-w-[15ch] text-[clamp(2.5rem,4.6vw,4.5rem)] md:max-w-[21ch] leading-[1.04] tracking-[-0.015em]">

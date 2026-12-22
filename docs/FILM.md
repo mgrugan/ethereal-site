@@ -22,3 +22,5 @@ ffmpeg -i new.mp4 -vf "fps=12,scale=2560:1440" -c:v libwebp -quality 80 -start_n
 ```
 
 `src/components/ScrollFilm.jsx` plays any set of frames, so it can be used on another page too.
+
+Whenever the pictures change, raise `version` in `src/content/film.js`. Otherwise people who have visited before keep seeing the old pictures saved on their phone.

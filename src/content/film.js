@@ -3,10 +3,12 @@ import motion from './filmMotion.json' with { type: 'json' }
 // The opening film: a walk through the Kirkland clinic at dusk, made in
 // Higgsfield from the clinic's own photos. docs/FILM.md says how to replace it.
 //
+// version: raise it whenever the pictures change.
 // count is the number of pictures. pace is [scroll, film] pairs: slow at the
 // front door, in the lobby and at the end, where there is something to read.
 export const FILM = {
   dir: 'film',
+  version: 3,
   wide: {
     count: 262,
     motion: motion.wide,

@@ -20,7 +20,8 @@ import { makeScreen } from '../lib/filmScreen.js'
  * Only a few frames around the current one are kept decoded, so memory stays
  * low on phones.
  *
- * film    { dir, wide, tall }. Each of the two has { count, pace, motion } and
+ * film    { dir, version, wide, tall }. Change version with the pictures, or
+ *         returning visitors see the saved old ones. Each of the two has { count, pace, motion } and
  *         its pictures in public/<dir>/{wide,tall}: 000.webp and up, plus
  *         motion.webp. Tall is used when the window is taller than it is wide.
  *         pace is [scroll, film] pairs from 0 to 1; flat stretches are where
@@ -28,7 +29,9 @@ import { makeScreen } from '../lib/filmScreen.js'
  * screens how many windows of scrolling the whole film takes.
  * beats   [{ from, to, className, content }] text, by scroll position. Leave
  *         out `to` for text that stays until the film scrolls away. `clear`
- *         skips the usual darkening, for a beat that brings its own.
+ *         skips the usual darkening, for a beat that brings its own in
+ *         `shade`, a class. It covers the whole window, also the strip that
+ *         appears when a phone hides its bars.
  */
 const AHEAD = 8
 const KEEP = AHEAD + 4
@@ -83,7 +86,7 @@ export default function ScrollFilm({ film, screens = 5, beats, label }) {
     return () => window.removeEventListener('resize', onResize)
   }, [])
 
-  const src = (i) => asset(`${film.dir}/${tall ? 'tall' : 'wide'}/${String(i).padStart(3, '0')}.webp`)
+  const src = (i) => asset(`${film.dir}/${tall ? 'tall' : 'wide'}/${String(i).padStart(3, '0')}.webp?v=${film.version}`)
 
   useEffect(() => {
     if (still) return
@@ -137,7 +140,7 @@ export default function ScrollFilm({ film, screens = 5, beats, label }) {
     }
     for (let k = 0; k < 6; k++) worker()
 
-    fetch(asset(`${film.dir}/${shape}/motion.webp`), { signal: stop.signal })
+    fetch(asset(`${film.dir}/${shape}/motion.webp?v=${film.version}`), { signal: stop.signal })
       .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
       .then((b) => createImageBitmap(b, { colorSpaceConversion: 'none' }))
       .then((b) => { if (!stop.signal.aborted) screen.setMotion(b); b.close() })
@@ -274,9 +277,10 @@ export default function ScrollFilm({ film, screens = 5, beats, label }) {
             <div
               key={i}
               ref={(el) => { texts.current[i] = el }}
-              className={`absolute inset-0 ${b.className ?? ''}`}
+              className={`absolute inset-0 isolate ${b.className ?? ''}`}
               style={!still && b.from > 0 ? { opacity: 0, visibility: 'hidden' } : undefined}
             >
+              {b.shade && <div aria-hidden="true" className={`absolute inset-x-0 top-0 -z-10 h-lvh ${b.shade}`} />}
               {b.content}
             </div>
           ))}
