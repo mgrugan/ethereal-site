@@ -78,6 +78,9 @@
 .btn > svg { width: 1.15rem; height: 1.15rem; flex-shrink: 0; color: #ffbd9c; }
 .btn::after { content: ""; position: absolute; inset: -4px 0; }
 .btn:hover { filter: brightness(1.16); }
+/* The one in the header. */
+.btn-small { height: 34px; padding: 0 1.05rem; font-size: 0.875rem; }
+.btn-small::after { inset: -6px 0; }
 /* An outline in whatever color the text around it is. */
 .btn-clear { padding: 0 1.4rem; color: inherit; background: transparent; border: 1px solid currentColor; }
 .btn-clear:hover { filter: none; color: #ffe0d0; background: #2a1a14; border-color: #b5714c; }

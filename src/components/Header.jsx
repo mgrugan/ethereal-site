@@ -78,7 +78,7 @@ export default function Header({ overlay }) {
             {NAV.map(([to, label]) => <NavLink key={to} to={to} className={nav}>{label}</NavLink>)}
             <MoreMenu links={EXTRA} />
             {count > 0 && <NavLink to="/bag" className={nav}>Bag ({count})</NavLink>}
-            <a href={LINKS.book} {...ext} className="btn"><Mark name="book" />Book now</a>
+            <a href={LINKS.book} {...ext} className="btn btn-small">Book now</a>
           </nav>
           <button type="button" className="-mr-3 min-h-11 px-3 xl:hidden" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
             {open ? 'Close' : 'Menu'}
