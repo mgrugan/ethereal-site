@@ -29,11 +29,11 @@ const BEATS = [
     className: beatBase,
     shade: 'dusk-shade',
     content: (
-      <div className="page flex flex-col gap-7 md:flex-row md:items-end md:justify-between">
+      <div className="page flex flex-col items-center gap-7 text-center md:flex-row md:text-left md:items-end md:justify-between">
         <h1 className="max-w-[15ch] text-[clamp(2.5rem,4.6vw,4.5rem)] md:max-w-[21ch] leading-[1.04] tracking-[-0.015em]">
           Skin, face and body care led by a physician
         </h1>
-        <a href={LINKS.book} target="_blank" rel="noreferrer" className="btn self-start md:mb-3"><Mark name="book" />Book an appointment</a>
+        <a href={LINKS.book} target="_blank" rel="noreferrer" className="btn md:mb-3"><Mark name="book" />Book an appointment</a>
       </div>
     ),
   },
@@ -42,8 +42,8 @@ const BEATS = [
     to: 0.42,
     className: beatBase,
     content: (
-      <div className="page">
-        <p className="max-w-[24ch] font-display text-[clamp(1.75rem,3.2vw,3rem)] leading-[1.14]">
+      <div className="page text-center md:text-left">
+        <p className="mx-auto max-w-[24ch] md:mx-0 font-display text-[clamp(1.75rem,3.2vw,3rem)] leading-[1.14]">
           Come in and tell us what’s on your mind. We’ll look at your skin and talk through what could help.
         </p>
       </div>
@@ -53,8 +53,8 @@ const BEATS = [
     from: 0.88,
     className: beatBase,
     content: (
-      <div className="page">
-        <p className="max-w-[17ch] font-display text-[clamp(1.9rem,3vw,2.9rem)] leading-[1.1]">
+      <div className="page text-center md:text-left">
+        <p className="mx-auto max-w-[17ch] md:mx-0 font-display text-[clamp(1.9rem,3vw,2.9rem)] leading-[1.1]">
           Lasers, injectables, facials and body treatments, all in one place
         </p>
         <Link to="/treatments" className="btn btn-clear mt-7">See treatments</Link>

@@ -131,13 +131,19 @@
   * { transition-duration: 0.01ms !important; }
 }
 
-/* Keeps the menu and the words over the film readable. */
-.film-shade {
-  background: linear-gradient(to top, rgba(34, 27, 24, 0.84), rgba(34, 27, 24, 0.6) 27%, rgba(34, 27, 24, 0) 60%);
+/* Darker edges on the film from start to end. */
+.film-vignette {
+  background:
+    radial-gradient(ellipse 78% 74% at 50% 46%, rgba(34, 27, 24, 0) 42%, rgba(34, 27, 24, 0.5) 100%),
+    linear-gradient(to top, rgba(34, 27, 24, 0.62), rgba(34, 27, 24, 0.34) 24%, rgba(34, 27, 24, 0) 52%);
 }
-/* Lighter, for the opening: only behind the menu and the headline. */
+/* A little more behind words, on top of the vignette. */
+.film-shade {
+  background: linear-gradient(to top, rgba(34, 27, 24, 0.55), rgba(34, 27, 24, 0.42) 27%, rgba(34, 27, 24, 0) 58%);
+}
+/* For the opening: mostly behind the menu, which has no bar yet. */
 .dusk-shade {
   background:
-    linear-gradient(to bottom, rgba(40, 32, 48, 0.62), rgba(40, 32, 48, 0.4) 8%, rgba(40, 32, 48, 0) 20%),
-    linear-gradient(to top, rgba(40, 32, 40, 0.68), rgba(40, 32, 40, 0.34) 24%, rgba(40, 32, 40, 0) 44%);
+    linear-gradient(to bottom, rgba(40, 32, 48, 0.5), rgba(40, 32, 48, 0.32) 8%, rgba(40, 32, 48, 0) 20%),
+    linear-gradient(to top, rgba(40, 32, 40, 0.25), rgba(40, 32, 40, 0) 40%);
 }

@@ -271,6 +271,7 @@ export default function ScrollFilm({ film, screens = 5, beats, label }) {
         <img src={src(0)} alt="" fetchPriority="high" className="absolute inset-0 size-full object-cover" />
         {/* a fresh canvas for each shape, as one can't change graphics context */}
         <canvas key={tall ? 'tall' : 'wide'} ref={canvas} aria-hidden="true" className="absolute inset-0 size-full opacity-0" />
+        <div aria-hidden="true" className="film-vignette absolute inset-0" />
         <div ref={shade} aria-hidden="true" className="film-shade absolute inset-0 opacity-0" />
         <div className="absolute inset-x-0 top-0 h-svh">
           {shown.map((b, i) => (
