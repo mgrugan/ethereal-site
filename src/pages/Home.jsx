@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import BeforeAfter from '../components/BeforeAfter.jsx'
 import ScrollFilm from '../components/ScrollFilm.jsx'
 import ProductCard from '../components/ProductCard.jsx'
-import { LINKS, LOCATIONS, REVIEW } from '../content/clinic.js'
+import { LINKS, LOCATIONS, REVIEWS } from '../content/clinic.js'
 import { FILM } from '../content/film.js'
 import { PRODUCTS } from '../content/products.js'
 import { resultById } from '../content/results.js'
@@ -30,8 +30,8 @@ const BEATS = [
     shade: 'dusk-shade',
     content: (
       <div className="page flex flex-col items-center gap-7 text-center md:flex-row-reverse md:text-right md:items-end md:justify-between">
-        <h1 className="max-w-[15ch] text-[clamp(2.5rem,4.6vw,4.5rem)] md:max-w-[21ch] leading-[1.04] tracking-[-0.015em]">
-          Skin, face and body care led by a physician
+        <h1 className="text-[clamp(1.5rem,7.9vw,2.6rem)] whitespace-nowrap leading-[1.08] tracking-[-0.015em] md:text-[clamp(2.25rem,4.4vw,4.5rem)]">
+          Skin, face and body care <br />led by a physician
         </h1>
         <a href={LINKS.book} target="_blank" rel="noreferrer" className="btn md:mb-3"><Mark name="book" />Book an appointment</a>
       </div>
@@ -54,7 +54,7 @@ const BEATS = [
     to: 0.8,
     className: beatBase,
     content: (
-      <div className="page text-right">
+      <div className="page text-center md:text-right">
         <p className="font-display text-[clamp(1.75rem,3vw,2.9rem)] leading-[1.14]">
           Laser hair removal <br />for all skin types <br />and most hair colors
         </p>
@@ -165,10 +165,26 @@ export default function Home() {
         </div>
       </section>
 
-      <figure className="mx-auto max-w-[52rem] px-5 pt-8 pb-24 text-center lg:pt-10 lg:pb-36">
-        <blockquote className="text-[clamp(1.3rem,2.1vw,1.75rem)] leading-normal italic">“{REVIEW.text}”</blockquote>
-        <figcaption className="mt-5 text-soft">{REVIEW.name}</figcaption>
-      </figure>
+      <section className="page pt-8 pb-20 lg:pb-32">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
+          <h2 className="text-[clamp(1.9rem,3vw,2.75rem)] leading-tight">What clients say</h2>
+          <a href={LINKS.reviews} target="_blank" rel="noreferrer" className="link-line">Read our Google reviews</a>
+        </div>
+        {/* phones swipe sideways, wider screens show them all */}
+        <ul tabIndex={0} aria-label="Client reviews" className="no-bar -mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 gap-8 overflow-x-auto px-5 md:mx-0 md:grid md:grid-cols-2 md:gap-x-12 md:gap-y-12 md:overflow-visible md:px-0 lg:mt-12 lg:grid-cols-3 lg:gap-x-16">
+          {REVIEWS.map((r) => (
+            <li key={r.name} className="w-[78vw] max-w-[22rem] shrink-0 snap-start md:w-auto md:max-w-none">
+              <figure className="flex h-full flex-col">
+                <blockquote className="text-lg leading-relaxed">“{r.text}”</blockquote>
+                <figcaption className="mt-4 flex flex-wrap items-center gap-x-3 text-soft">
+                  {r.name}
+                  {r.google && <span className="text-sm"><span role="img" aria-label="Five stars" className="mr-2 tracking-[0.1em] text-copper">★★★★★</span>on Google</span>}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="page border-t border-copper pt-9 pb-20 lg:pb-28">
         <div className="flex items-baseline justify-between gap-6">

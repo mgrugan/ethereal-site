@@ -7,6 +7,7 @@ export const CLINIC = {
 }
 
 export const LINKS = {
+  reviews: 'https://www.google.com/maps?cid=10984592646233418454',
   book: 'https://dashboard.boulevard.io/booking/businesses/8d5ff4f2-ba61-4f83-9477-7ae69c944cda/widget#/visit-type',
   rewards: 'https://etherealrejuvenation.repeatmd.app/signin',
   privacy: 'https://etherealrejuvenation.com/privacy-policy/',
@@ -49,7 +50,14 @@ export const LOCATIONS = [
 ]
 
 // Shortened from a review on the current site.
-export const REVIEW = {
-  text: 'Dr. Bhogal is warm, friendly and keeps your best interest top of mind. I’ve just completed my 6th appointment and am a client for life.',
-  name: 'Robin Jones',
-}
+// Word for word, though some are shortened to a passage. The ones marked google
+// were each left with five stars on the Kirkland clinic's Google page. The
+// others come from the testimonials on the clinic's previous website.
+export const REVIEWS = [
+  { name: 'Robin Jones', text: 'Dr. Bhogal is warm, friendly and keeps your best interest top of mind. I’ve just completed my 6th appointment and am a client for life.' },
+  { name: 'Kim R.', google: true, text: 'If you’re looking for a little self-care this is your place. I recommend Isabel...she is professional, attentive, and skilled.' },
+  { name: 'Lucy W.', text: 'She understood my apprehension and put me at ease. The procedure was relatively painless and easy. All during it, Dr Bhogal and her team were warm and comforting.' },
+  { name: 'Harleen K.', google: true, text: 'The clinic is beautiful and the staff is friendly & knowledgeable! I have been receiving laser hair removal treatments and Dr. Bhogal does an amazing job explaining the process and ensuring that you are comfortable!' },
+  { name: 'Skye H.', text: 'She followed up both through text the following day and at the two week mark in person for a check-up. I highly recommend her for lip fillers!!' },
+  { name: 'DM D.', google: true, text: 'Very kind and patient and really listens. Like other posts, the space is really welcoming.' },
+]
