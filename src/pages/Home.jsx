@@ -37,8 +37,8 @@ const BEATS = [
     ),
   },
   {
-    from: 0.33,
-    to: 0.47,
+    from: 0.28,
+    to: 0.42,
     className: beatBase,
     content: (
       <div className="page">
@@ -135,7 +135,7 @@ function FeaturedResults() {
 export default function Home() {
   return (
     <>
-      <ScrollFilm film={FILM} screens={5} beats={BEATS} label="A walk through our Kirkland clinic" />
+      <ScrollFilm film={FILM} screens={6} beats={BEATS} label="A walk through our Kirkland clinic" />
 
       <TreatmentList />
       <FeaturedResults />

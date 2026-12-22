@@ -8,9 +8,9 @@ import motion from './filmMotion.json' with { type: 'json' }
 export const FILM = {
   dir: 'film',
   wide: {
-    count: 200,
+    count: 262,
     motion: motion.wide,
-    pace: [[0, 0], [0.1, 0.025], [0.33, 0.27], [0.47, 0.32], [0.7, 0.65], [0.77, 0.685], [0.92, 1], [1, 1]],
+    pace: [[0, 0], [0.1, 0.02], [0.28, 0.255], [0.41, 0.285], [0.72, 0.76], [0.77, 0.785], [0.92, 1], [1, 1]],
   },
   tall: {
     count: 213,
