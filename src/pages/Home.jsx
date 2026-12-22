@@ -29,7 +29,7 @@ const BEATS = [
     className: beatBase,
     shade: 'dusk-shade',
     content: (
-      <div className="page flex flex-col items-center gap-7 text-center md:flex-row md:text-left md:items-end md:justify-between">
+      <div className="page flex flex-col items-center gap-7 text-center md:flex-row-reverse md:text-right md:items-end md:justify-between">
         <h1 className="max-w-[15ch] text-[clamp(2.5rem,4.6vw,4.5rem)] md:max-w-[21ch] leading-[1.04] tracking-[-0.015em]">
           Skin, face and body care led by a physician
         </h1>
