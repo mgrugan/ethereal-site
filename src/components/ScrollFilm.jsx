@@ -12,8 +12,8 @@ import { makeScreen } from '../lib/filmScreen.js'
  *   1. the first frame is a normal <img>, on screen right away
  *   2. a rough pass of every 8th frame loads next, so the whole walk already
  *      works, then the gaps fill in
- *   3. whatever the scroll asks for, the nearest frame that has loaded is
- *      drawn. It never waits.
+ *   3. the film glides after the scroll with some weight, no faster than its
+ *      frames can be made ready, so a hard swipe doesn't skip
  *   4. between two frames, the graphics chip slides each part of the picture
  *      along the way it is really moving (motion.webp), so the film is smooth
  *      at any scroll speed and any screen refresh rate
@@ -33,8 +33,10 @@ import { makeScreen } from '../lib/filmScreen.js'
  *         `shade`, a class. It covers the whole window, also the strip that
  *         appears when a phone hides its bars.
  */
-const AHEAD = 8
-const KEEP = AHEAD + 4
+const AHEAD = 9 // pictures made ready in the direction of travel
+const BEHIND = 3
+const SPRING = 13 // how closely the film follows the scroll: lower coasts longer
+const TOP_SPEED = 90 // pictures a second
 
 const clamp = (v) => Math.min(1, Math.max(0, v))
 const ease = (t) => t * t * (3 - 2 * t)
@@ -108,6 +110,11 @@ export default function ScrollFilm({ film, screens = 5, beats, label }) {
     let drawn = ''
     let filmAt = 0
     let last = 0
+    let speed = 0
+    let way = 1
+    let ratio = 1
+    let every = 1 // far behind a hard swipe, every 2nd or 3rd picture will do
+    const coarse = window.matchMedia('(pointer: coarse)').matches
 
     // Fetch six at a time: a rough pass over the whole film, then whatever is
     // closest to where the visitor is.
@@ -146,12 +153,16 @@ export default function ScrollFilm({ film, screens = 5, beats, label }) {
       .then((b) => { if (!stop.signal.aborted) screen.setMotion(b); b.close() })
       .catch(() => {}) // the film still plays, frame by frame
 
+    const near = (i) => {
+      const d = (i - filmAt) * way
+      return d >= -BEHIND - 2 && d <= AHEAD * every + 2
+    }
     const decode = (i) => {
-      if (!blobs[i] || bitmaps.has(i) || decoding.has(i)) return
+      if (!blobs[i] || bitmaps.has(i) || decoding.has(i) || decoding.size >= 4) return
       decoding.add(i)
       createImageBitmap(blobs[i])
         .then((b) => {
-          if (stop.signal.aborted || Math.abs(i - filmAt) > KEEP) b.close()
+          if (stop.signal.aborted || !near(i)) b.close()
           else bitmaps.set(i, b)
         })
         .catch(() => {})
@@ -167,51 +178,111 @@ export default function ScrollFilm({ film, screens = 5, beats, label }) {
       return -1
     }
 
+    // Phones change the window's height as their bars slide away. Measuring
+    // again then would move the film, so only a new width counts.
+    let width = 0
+    let tallness = 0
+    let travel = 1
     const size = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      const w = Math.round(view.clientWidth * dpr)
-      const h = Math.round(view.clientHeight * dpr)
-      if (view.width !== w || view.height !== h) {
-        view.width = w
-        view.height = h
-        drawn = ''
+      if (width === window.innerWidth) {
+        const room = view.parentElement.clientHeight
+        if (coarse ? room <= tallness : room === tallness) return
+        if (coarse) {
+          // taller than before: cover it, without moving the film
+          tallness = room
+          view.style.height = `${room}px`
+          view.height = Math.round(room * ratio)
+          drawn = ''
+          return
+        }
       }
+      width = window.innerWidth
+      ratio = Math.min(window.devicePixelRatio || 1, 2)
+      box.style.height = `${screens * 100}svh`
+      view.style.height = ''
+      tallness = view.clientHeight
+      if (coarse) {
+        box.style.height = `${box.offsetHeight}px`
+        view.style.height = `${tallness}px`
+      }
+      travel = Math.max(1, box.offsetHeight - tallness)
+      view.width = Math.round(view.clientWidth * ratio)
+      view.height = Math.round(tallness * ratio)
+      drawn = ''
+    }
+
+    /** Pictures in a row that are ready ahead. Ones not fetched yet don't count. */
+    const ready = () => {
+      let n = 0
+      for (let d = 1; d <= AHEAD * every; d++) {
+        const i = filmAt + d * way
+        if (i < 0 || i >= count) return AHEAD
+        if (i % every) continue
+        if (blobs[i] && !bitmaps.has(i)) return n
+        n = d
+      }
+      return n
+    }
+
+    /**
+     * Move towards the scroll position with some weight: a swipe picks up speed
+     * and coasts to a stop. The film never outruns the pictures that are ready,
+     * so a hard swipe plays through instead of skipping.
+     */
+    const glide = (goal, dt) => {
+      if (now === null) { now = goal; speed = 0; return }
+      const gap = now - goal
+      const push = (speed + SPRING * gap) * dt
+      const fade = Math.exp(-SPRING * dt)
+      let to = clamp(goal + (gap + push) * fade)
+      const frames = Math.abs(follow(to) - follow(now)) * (count - 1)
+      const limit = Math.min(TOP_SPEED, 8 + ready() * 11) * dt
+      if (frames > limit) to = now + (to - now) * (limit / frames)
+      speed = (to - now) / dt
+      now = to
+      if (Math.abs(goal - now) < 0.00002 && Math.abs(speed) < 0.0005) { now = goal; speed = 0 }
+      if (Math.abs(speed) > 0.001) way = Math.sign(speed)
     }
 
     const tick = (time) => {
-      if (!running || !shade.current) return
+      if (!running || !shade.current || !view.isConnected) return
       const dt = Math.min(0.05, last ? (time - last) / 1000 : 0.016)
       last = time
       raf = requestAnimationFrame(tick)
-      const r = box.getBoundingClientRect()
-      const goal = clamp(-r.top / Math.max(1, r.height - view.clientHeight))
-      // A short glide takes the steps out of a mouse wheel.
-      now = now === null ? goal : now + (goal - now) * (1 - Math.exp(-dt * 11))
-      if (Math.abs(goal - now) < 0.00002) now = goal
+      size()
+      const goal = clamp(-box.getBoundingClientRect().top / travel)
+      glide(goal, dt)
 
       const exact = follow(now) * (count - 1)
       const at = Math.round(exact)
       filmAt = at
-      decode(nearest(at, (i) => blobs[i]))
-      for (let d = 1; d <= AHEAD; d++) {
-        decode(at + d)
-        decode(at - d)
+      if (!bitmaps.size) decode(nearest(at, (i) => blobs[i]))
+      const behind = Math.abs(follow(goal) - follow(now)) * (count - 1)
+      every = behind > 45 ? 3 : behind > 20 ? 2 : 1
+      if (every === 1) {
+        decode(Math.floor(exact))
+        decode(Math.floor(exact) + 1)
       }
+      for (let d = 1; d <= AHEAD * every; d++) if ((at + d * way) % every === 0) decode(at + d * way)
+      if (every === 1) for (let d = 1; d <= BEHIND; d++) decode(at - d * way)
       for (const [i, b] of bitmaps) {
-        if (Math.abs(i - at) > KEEP) {
+        // hold on to whatever is on screen until there is something closer
+        if (!near(i) && bitmaps.size > 2) {
           b.close()
           bitmaps.delete(i)
           screen.forget(i)
         }
       }
 
-      size()
       const lo = Math.min(count - 2, Math.floor(exact))
       const between = exact - lo
       let done = ''
       if (screen.smooth && bitmaps.has(lo) && bitmaps.has(lo + 1)) {
         done = `${lo}+${between.toFixed(3)}`
         if (done !== drawn) screen.draw(lo, bitmaps.get(lo), bitmaps.get(lo + 1), between)
+        // hand the next picture over early, so it costs nothing when it's due
+        const then = way > 0 ? lo + 2 : lo - 1
+        if (bitmaps.has(then)) screen.warm(then, bitmaps.get(then))
       } else {
         const i = nearest(at, (n) => bitmaps.has(n))
         done = i < 0 ? drawn : `${i}`
@@ -242,6 +313,7 @@ export default function ScrollFilm({ film, screens = 5, beats, label }) {
     const io = new IntersectionObserver(([e]) => {
       running = e.isIntersecting
       last = 0
+      now = null
       cancelAnimationFrame(raf)
       if (running) raf = requestAnimationFrame(tick)
     }, { rootMargin: '20% 0px' })

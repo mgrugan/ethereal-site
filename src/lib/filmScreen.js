@@ -71,8 +71,9 @@ function glScreen(canvas, motion) {
   }
 
   // The last few frames used stay on the graphics chip.
-  const slots = Array.from({ length: 4 }, () => ({ x: texture(), i: -1, used: 0 }))
+  const slots = Array.from({ length: 5 }, () => ({ x: texture(), i: -1, used: 0 }))
   let turn = 0
+  let sent = false // whether this turn already handed over a picture
   const load = (unit, i, bitmap) => {
     gl.activeTexture(gl.TEXTURE0 + unit)
     let s = slots.find((x) => x.i === i)
@@ -81,6 +82,7 @@ function glScreen(canvas, motion) {
       gl.bindTexture(gl.TEXTURE_2D, s.x)
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, bitmap)
       s.i = i
+      sent = true
     } else gl.bindTexture(gl.TEXTURE_2D, s.x)
     s.used = ++turn
   }
@@ -102,6 +104,7 @@ function glScreen(canvas, motion) {
     },
     draw(i, a, b, t = 0) {
       if (lost) return
+      sent = false
       gl.viewport(0, 0, canvas.width, canvas.height)
       const s = Math.max(canvas.width / a.width, canvas.height / a.height)
       gl.uniform2f(u.crop, canvas.width / (a.width * s), canvas.height / (a.height * s))
@@ -115,6 +118,11 @@ function glScreen(canvas, motion) {
       }
       gl.uniform1f(u.t, b ? t : 0)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
+    },
+    /** Hand a picture over before it's needed, one per turn at most. */
+    warm(i, bitmap) {
+      if (lost || sent || slots.some((s) => s.i === i)) return
+      load(0, i, bitmap)
     },
     forget(i) {
       const s = slots.find((x) => x.i === i)
@@ -132,6 +140,7 @@ function plainScreen(canvas) {
   return {
     smooth: false,
     setMotion() {},
+    warm() {},
     draw(i, b) {
       const s = Math.max(canvas.width / b.width, canvas.height / b.height)
       const w = b.width * s
