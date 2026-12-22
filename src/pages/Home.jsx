@@ -50,7 +50,19 @@ const BEATS = [
     ),
   },
   {
-    from: 0.88,
+    from: 0.67,
+    to: 0.8,
+    className: beatBase,
+    content: (
+      <div className="page text-right">
+        <p className="font-display text-[clamp(1.75rem,3vw,2.9rem)] leading-[1.14]">
+          Laser hair removal <br />for all skin types <br />and most hair colors
+        </p>
+      </div>
+    ),
+  },
+  {
+    from: 0.89,
     className: beatBase,
     content: (
       <div className="page text-center md:text-left">
@@ -136,7 +148,7 @@ function FeaturedResults() {
 export default function Home() {
   return (
     <>
-      <ScrollFilm film={FILM} screens={6} beats={BEATS} label="A walk through our Kirkland clinic" />
+      <ScrollFilm film={FILM} screens={6.5} beats={BEATS} label="A walk through our Kirkland clinic" />
 
       <TreatmentList />
       <FeaturedResults />
