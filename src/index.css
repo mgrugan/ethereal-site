@@ -17,7 +17,7 @@
 }
 
 @layer base {
-  html { scroll-padding-top: 1rem; -webkit-text-size-adjust: 100%; }
+  html { scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
   body { @apply bg-white text-ink font-sans antialiased; }
   h1, h2, h3 { @apply font-display; font-weight: 400; text-wrap: balance; }
   p { text-wrap: pretty; }

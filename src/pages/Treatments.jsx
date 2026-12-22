@@ -32,7 +32,7 @@ export default function Treatments() {
 
       <div className="mt-10 grid gap-x-14 gap-y-12 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-y-14">
         {GROUPS.map((g) => (
-          <section key={g.id} id={g.id} className={`scroll-mt-6 border-t border-ink/25 pt-4 transition-opacity duration-300 ${TREATMENTS.some((t) => t.group === g.id && fits(t)) ? '' : 'opacity-35'}`}>
+          <section key={g.id} id={g.id} className={`border-t border-ink/25 pt-4 transition-opacity duration-300 ${TREATMENTS.some((t) => t.group === g.id && fits(t)) ? '' : 'opacity-35'}`}>
             <h2 className="text-2xl">{g.name}</h2>
             <ul className="mt-3">
               {TREATMENTS.filter((t) => t.group === g.id).map((t) => (

@@ -63,7 +63,7 @@ const BEATS = [
 function TreatmentList() {
   const [on, setOn] = useState(0)
   return (
-    <section className="page grid items-center gap-10 py-16 lg:min-h-svh lg:grid-cols-[1.15fr_1fr] lg:gap-20 lg:py-10">
+    <section className="page grid items-center gap-10 py-16 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[1.15fr_1fr] lg:gap-20 lg:py-10">
       <div>
         <h2 className="sr-only">Treatments</h2>
         <ul className="border-b border-ink/15">
@@ -87,7 +87,7 @@ function TreatmentList() {
           ))}
         </ul>
       </div>
-      <div className="relative hidden aspect-[4/5] max-h-[80svh] w-full overflow-hidden lg:block">
+      <div className="relative hidden aspect-[4/5] max-h-[76svh] w-full overflow-hidden lg:block">
         {GROUPS.map((g, i) => (
           <img
             key={g.id}
@@ -109,7 +109,7 @@ function FeaturedResults() {
   const width = `min(100%, ${((2 * result.w) / result.h * 56).toFixed(0)}svh)`
   return (
     <section className="bg-peach/60">
-      <div className="page flex flex-col justify-center py-14 lg:min-h-[92svh] lg:py-10">
+      <div className="page flex flex-col justify-center py-14 lg:min-h-[calc(100svh-4.5rem)] lg:py-10">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <h2 className="text-[clamp(1.9rem,3vw,2.75rem)] leading-tight">Before and after</h2>
           <div className="-mx-5 flex gap-1 overflow-x-auto px-5 py-2 [scrollbar-width:none] lg:mx-0 lg:px-0">
@@ -118,7 +118,7 @@ function FeaturedResults() {
             ))}
           </div>
         </div>
-        <div className="mt-6 flex min-h-[15rem] items-center lg:min-h-[65svh]">
+        <div className="mt-6 flex min-h-[15rem] items-center lg:min-h-[62svh]">
           <BeforeAfter key={result.id} result={result} width={width} />
         </div>
         <p className="mt-5 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 text-soft">

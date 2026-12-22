@@ -20,12 +20,21 @@ export const EXTRA = [
 ]
 const ext = { target: '_blank', rel: 'noreferrer' }
 
-/** Scrolls away with the page, so it never covers anything. On the home page
-    it lies over the film. */
+/** The main bar stays at the top of the screen; the small row of links above it
+    scrolls away. On the home page it starts clear, over the film, and turns
+    peach once the page moves. */
 export default function Header({ overlay }) {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
   const { count } = useBag()
+  const [moved, setMoved] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setMoved(window.scrollY > 48)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => setOpen(false), [pathname])
   useEffect(() => {
@@ -44,10 +53,10 @@ export default function Header({ overlay }) {
     }
   }, [open])
 
-  const light = overlay && !open
+  const light = overlay && !open && !moved
   const nav = ({ isActive }) => `py-2 ${isActive ? 'link-line' : 'hover:opacity-65'}`
   return (
-    <header className={`z-30 ${overlay ? 'absolute inset-x-0 top-0' : 'relative'} ${light ? 'text-white' : 'text-ink'}`}>
+    <header className={`sticky top-0 z-30 transition-colors duration-300 lg:-top-10 ${overlay ? '-mb-16 md:-mb-18 lg:-mb-28' : ''} ${light ? 'text-white' : 'text-ink'}`}>
       <div className="page hidden h-10 items-center justify-between text-[0.85rem] lg:flex">
         <p className="flex gap-7">
           {LOCATIONS.map((l) => <a key={l.id} href={`tel:${l.tel}`} className="hover:opacity-65">{l.name} {l.phone}</a>)}
@@ -57,7 +66,7 @@ export default function Header({ overlay }) {
           {EXTRA.map(([to, label]) => <NavLink key={to} to={to} className={({ isActive }) => (isActive ? 'link-line' : 'hover:opacity-65')}>{label}</NavLink>)}
         </nav>
       </div>
-      <div className={`relative z-10 ${overlay ? '' : 'bg-peach'}`}>
+      <div className={`relative z-10 transition-colors duration-300 ${light || (overlay && open) ? '' : 'bg-peach'}`}>
         <div className="page flex h-16 items-center justify-between md:h-18">
           <Link to="/" className="flex items-center gap-3">
             {light ? (
