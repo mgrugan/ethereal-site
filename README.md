@@ -22,7 +22,11 @@ npm run dev
 | Before and after photos | `src/content/results.js` and `public/img/results` |
 | Team | `src/content/team.js` and `public/img/team` |
 | Addresses, phones, hours, links, review | `src/content/clinic.js` |
-| Policies | `src/content/policies.js` |
+| Shop products | `src/content/products.js` and `public/img/shop` |
+| Events and special offers | `src/content/news.js` |
+| Blog | `src/content/posts.js` and `src/content/posts` |
+| FAQs | `src/content/faqs.js` |
+| WhatsApp number | `src/content/clinic.js` |
 | Pages | `src/pages` |
 | Reusable components | `src/components` |
 | Colors and fonts | `src/index.css` |

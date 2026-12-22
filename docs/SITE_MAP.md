@@ -12,7 +12,10 @@ The old site had 81 pages: 69 pages and 12 blog posts. Many repeated each other,
 | `/results` | Before and after photos by category |
 | `/about` | The team |
 | `/visit` | Both clinics, hours, directions, video tours |
-| `/policies` | The old FAQ, shortened |
+| `/shop`, `/shop/...`, `/bag` | The 12 Epionce products. Orders go to the clinic on WhatsApp |
+| `/events`, `/specials` | Current events and offers, from `src/content/news.js` |
+| `/blog`, `/blog/...` | The clinic's 11 articles |
+| `/faqs` | The old FAQs, shortened |
 
 ## Where each old page went
 
@@ -42,21 +45,25 @@ The old site had 81 pages: 69 pages and 12 blog posts. Many repeated each other,
 | gallery, body-treatments-gallery | `/results` |
 | about-us, erj-team and the six team member pages | `/about` |
 | contact-us | `/visit` |
-| faqs | `/policies` |
+| faqs | `/faqs` |
+| shop, product pages, medical-grade-skincare | `/shop` |
+| cart, checkout | `/bag` |
+| specials | `/specials` |
+| events | `/events` |
+| blogs and its posts | `/blog` and `/blog/...`, same addresses at the end |
 
 ## Still on the old site
 
-The new site links to these, so keep them running or replace them before the old site is switched off.
-
-- shop, cart, checkout, my-account, medical-grade-skincare
-- privacy-policy
+- privacy-policy: the new site links to it, so move it before the old site is switched off
+- my-account
 
 ## Left out
 
-- specials and events: both were out of date
+- The offers and event that were posted: the sale poster had expired and the open house has passed
+- The discount for leaving a review: Google does not allow businesses to reward reviews
 - career: its form did not work
 - content-coming-soon
-- blogs, and its 12 posts. If any posts still bring in visitors from search, move those over before the switch.
+- eliminate-pesky-body-acne: the same text as the acne article
 
 ## When the real domain moves over
 

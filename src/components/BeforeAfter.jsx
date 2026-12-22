@@ -11,7 +11,7 @@ export default function BeforeAfter({ result, width, eager = false, caption = tr
         {[['Before', before], ['After', after]].map(([label, src]) => (
           <div key={label}>
             <img src={asset(src)} alt={`${label}: ${result.caption}`} width={w} height={h} loading={loading} decoding="async" className="h-auto w-full" />
-            <p className="mt-2 text-[0.95rem] text-umber">{label}</p>
+            <p className="mt-2 text-[0.95rem] text-soft">{label}</p>
           </div>
         ))}
       </div>

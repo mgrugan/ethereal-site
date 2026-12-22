@@ -8,13 +8,16 @@ export const CLINIC = {
 
 export const LINKS = {
   book: 'https://dashboard.boulevard.io/booking/businesses/8d5ff4f2-ba61-4f83-9477-7ae69c944cda/widget#/visit-type',
-  shop: 'https://etherealrejuvenation.com/shop/',
   rewards: 'https://etherealrejuvenation.repeatmd.app/signin',
   privacy: 'https://etherealrejuvenation.com/privacy-policy/',
   instagram: 'https://www.instagram.com/Etherealrejuvenationclinic/',
   facebook: 'https://www.facebook.com/etherealrejuvenationclinicusa',
   youtube: 'https://www.youtube.com/@EtherealRejuvenationClinic',
 }
+
+// The clinic takes shop orders on WhatsApp at its Kirkland number.
+export const WHATSAPP = '14252239641'
+export const whatsapp = (text = '') => `https://wa.me/${WHATSAPP}${text ? `?text=${encodeURIComponent(text)}` : ''}`
 
 const map = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`
 

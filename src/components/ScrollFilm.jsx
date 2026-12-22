@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { asset } from '../lib/asset.js'
+import { makeScreen } from '../lib/filmScreen.js'
 
 /**
  * A film the visitor plays by scrolling.
@@ -13,11 +14,15 @@ import { asset } from '../lib/asset.js'
  *      works, then the gaps fill in
  *   3. whatever the scroll asks for, the nearest frame that has loaded is
  *      drawn. It never waits.
+ *   4. between two frames, the graphics chip slides each part of the picture
+ *      along the way it is really moving (motion.webp), so the film is smooth
+ *      at any scroll speed and any screen refresh rate
  * Only a few frames around the current one are kept decoded, so memory stays
  * low on phones.
  *
- * film    { dir, count }: public/<dir>/{wide,tall}/000.webp and up. Tall
- *         frames are used when the window is taller than it is wide.
+ * film    { dir, count, motion }: public/<dir>/{wide,tall}/000.webp and up,
+ *         plus motion.webp. Tall frames are used when the window is taller
+ *         than it is wide.
  * pace    [scroll, film] pairs from 0 to 1. Flat stretches are where text is read.
  * screens how many windows of scrolling the whole film takes.
  * beats   [{ from, to, className, content }] text, by scroll position. Leave
@@ -81,7 +86,8 @@ export default function ScrollFilm({ film, pace, screens = 5, beats, label }) {
     if (still) return
     const box = wrap.current
     const view = canvas.current
-    const ctx = view.getContext('2d', { alpha: false })
+    const shape = tall ? 'tall' : 'wide'
+    const screen = makeScreen(view, film.motion[shape])
     const follow = makePace(pace)
     const { count } = film
 
@@ -92,15 +98,27 @@ export default function ScrollFilm({ film, pace, screens = 5, beats, label }) {
     let raf = 0
     let running = false
     let now = null
-    let drawn = -1
+    let drawn = ''
     let filmAt = 0
+    let last = 0
 
-    // Fetch in the rough-first order, six at a time.
+    // Fetch six at a time: a rough pass over the whole film, then whatever is
+    // closest to where the visitor is.
     const queue = loadOrder(count)
+    const rough = Math.ceil(count / 8) + 1
+    let sent = 0
+    const next = () => {
+      if (sent++ < rough) return queue.shift()
+      let best = 0
+      queue.forEach((i, k) => {
+        if (Math.abs(i - filmAt - 4) < Math.abs(queue[best] - filmAt - 4)) best = k
+      })
+      return queue.splice(best, 1)[0]
+    }
     const tries = new Map()
     const worker = async () => {
       while (queue.length && !stop.signal.aborted) {
-        const i = queue.shift()
+        const i = next()
         try {
           const res = await fetch(src(i), { signal: stop.signal })
           if (!res.ok) throw new Error(String(res.status))
@@ -114,6 +132,12 @@ export default function ScrollFilm({ film, pace, screens = 5, beats, label }) {
       }
     }
     for (let k = 0; k < 6; k++) worker()
+
+    fetch(asset(`${film.dir}/${shape}/motion.webp`), { signal: stop.signal })
+      .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
+      .then((b) => createImageBitmap(b, { colorSpaceConversion: 'none' }))
+      .then((b) => { if (!stop.signal.aborted) screen.setMotion(b); b.close() })
+      .catch(() => {}) // the film still plays, frame by frame
 
     const decode = (i) => {
       if (!blobs[i] || bitmaps.has(i) || decoding.has(i)) return
@@ -143,27 +167,23 @@ export default function ScrollFilm({ film, pace, screens = 5, beats, label }) {
       if (view.width !== w || view.height !== h) {
         view.width = w
         view.height = h
-        drawn = -1
+        drawn = ''
       }
     }
 
-    const cover = (b) => {
-      const s = Math.max(view.width / b.width, view.height / b.height)
-      const w = b.width * s
-      const h = b.height * s
-      ctx.drawImage(b, (view.width - w) / 2, (view.height - h) / 2, w, h)
-    }
-
-    const tick = () => {
+    const tick = (time) => {
       if (!running) return
+      const dt = Math.min(0.05, last ? (time - last) / 1000 : 0.016)
+      last = time
       raf = requestAnimationFrame(tick)
       const r = box.getBoundingClientRect()
       const goal = clamp(-r.top / Math.max(1, r.height - view.clientHeight))
       // A short glide takes the steps out of a mouse wheel.
-      now = now === null ? goal : now + (goal - now) * 0.16
-      if (Math.abs(goal - now) < 0.0004) now = goal
+      now = now === null ? goal : now + (goal - now) * (1 - Math.exp(-dt * 11))
+      if (Math.abs(goal - now) < 0.00002) now = goal
 
-      const at = Math.round(follow(now) * (count - 1))
+      const exact = follow(now) * (count - 1)
+      const at = Math.round(exact)
       filmAt = at
       decode(nearest(at, (i) => blobs[i]))
       for (let d = 1; d <= AHEAD; d++) {
@@ -174,14 +194,24 @@ export default function ScrollFilm({ film, pace, screens = 5, beats, label }) {
         if (Math.abs(i - at) > AHEAD * 3) {
           b.close()
           bitmaps.delete(i)
+          screen.forget(i)
         }
       }
 
       size()
-      const i = nearest(at, (n) => bitmaps.has(n))
-      if (i >= 0 && i !== drawn) {
-        cover(bitmaps.get(i))
-        drawn = i
+      const lo = Math.min(count - 2, Math.floor(exact))
+      const between = exact - lo
+      let done = ''
+      if (screen.smooth && bitmaps.has(lo) && bitmaps.has(lo + 1)) {
+        done = `${lo}+${between.toFixed(3)}`
+        if (done !== drawn) screen.draw(lo, bitmaps.get(lo), bitmaps.get(lo + 1), between)
+      } else {
+        const i = nearest(at, (n) => bitmaps.has(n))
+        done = i < 0 ? drawn : `${i}`
+        if (done !== drawn) screen.draw(i, bitmaps.get(i))
+      }
+      if (done && drawn !== done) {
+        drawn = done
         view.style.opacity = 1
       }
 
@@ -204,6 +234,7 @@ export default function ScrollFilm({ film, pace, screens = 5, beats, label }) {
     // Only runs while the film is on screen.
     const io = new IntersectionObserver(([e]) => {
       running = e.isIntersecting
+      last = 0
       cancelAnimationFrame(raf)
       if (running) raf = requestAnimationFrame(tick)
     }, { rootMargin: '20% 0px' })
@@ -214,6 +245,7 @@ export default function ScrollFilm({ film, pace, screens = 5, beats, label }) {
       running = false
       cancelAnimationFrame(raf)
       io.disconnect()
+      screen.close()
       bitmaps.forEach((b) => b.close())
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -224,13 +256,14 @@ export default function ScrollFilm({ film, pace, screens = 5, beats, label }) {
     <section
       ref={wrap}
       aria-label={label}
-      className="relative bg-espresso text-cream"
+      className="relative bg-ink text-white"
       style={{ height: still ? '100svh' : `${screens * 100}svh` }}
     >
       {/* lvh, so no gap opens when a phone hides its address bar */}
       <div className={`${still ? 'h-full' : 'sticky top-0 h-lvh'} overflow-hidden`}>
         <img src={src(0)} alt="" fetchPriority="high" className="absolute inset-0 size-full object-cover" />
-        <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 size-full opacity-0" />
+        {/* a fresh canvas for each shape, as one can't change graphics context */}
+        <canvas key={tall ? 'tall' : 'wide'} ref={canvas} aria-hidden="true" className="absolute inset-0 size-full opacity-0" />
         <div ref={shade} aria-hidden="true" className="film-shade absolute inset-0" />
         <div className="absolute inset-x-0 top-0 h-svh">
           {shown.map((b, i) => (

@@ -22,8 +22,8 @@ export default function Results() {
       <div key={group} className="mt-9 grid items-start gap-x-14 gap-y-12 md:grid-cols-2 lg:mt-12">
         {shown.map((r) => <BeforeAfter key={r.id} result={r} width={`min(100%, ${((2 * r.w) / r.h * 52).toFixed(0)}svh)`} />)}
       </div>
-      <div className="mt-14 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-4 border-t border-espresso/15 pt-6">
-        <p className="text-umber">Photos of our clients. Results vary from person to person.</p>
+      <div className="mt-14 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-4 border-t border-ink/15 pt-6">
+        <p className="text-soft">Photos of our clients. Results vary from person to person.</p>
         <p className="flex flex-wrap gap-x-7 gap-y-2">
           {treatments.map((t) => <Link key={t.slug} to={`/treatments/${t.slug}`} className="link-line">{t.name}</Link>)}
         </p>

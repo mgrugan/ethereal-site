@@ -2,9 +2,10 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import BeforeAfter from '../components/BeforeAfter.jsx'
 import ScrollFilm from '../components/ScrollFilm.jsx'
-import ShinyButton from '../components/ShinyButton.jsx'
+import ProductCard from '../components/ProductCard.jsx'
 import { LINKS, LOCATIONS, REVIEW } from '../content/clinic.js'
 import { FILM } from '../content/film.js'
+import { PRODUCTS } from '../content/products.js'
 import { resultById } from '../content/results.js'
 import { GROUPS } from '../content/treatments.js'
 import { asset } from '../lib/asset.js'
@@ -29,7 +30,7 @@ const BEATS = [
         <h1 className="max-w-[15ch] text-[clamp(2.5rem,4.6vw,4.5rem)] md:max-w-[21ch] leading-[1.04] tracking-[-0.015em]">
           Skin, face and body care led by a physician
         </h1>
-        <ShinyButton href={LINKS.book} label="Book an appointment" className="self-start md:mb-3" />
+        <a href={LINKS.book} target="_blank" rel="noreferrer" className="btn self-start md:mb-3">Book an appointment</a>
       </div>
     ),
   },
@@ -53,7 +54,7 @@ const BEATS = [
         <p className="max-w-[17ch] font-display text-[clamp(1.9rem,3vw,2.9rem)] leading-[1.1]">
           Lasers, injectables, facials and body treatments, all in one place
         </p>
-        <Link to="/treatments" className="btn-3d btn-3d-light mt-7">See treatments</Link>
+        <Link to="/treatments" className="btn btn-clear mt-7">See treatments</Link>
       </div>
     ),
   },
@@ -65,9 +66,9 @@ function TreatmentList() {
     <section className="page grid items-center gap-10 py-16 lg:min-h-svh lg:grid-cols-[1.15fr_1fr] lg:gap-20 lg:py-10">
       <div>
         <h2 className="sr-only">Treatments</h2>
-        <ul className="border-b border-espresso/15">
+        <ul className="border-b border-ink/15">
           {GROUPS.map((g, i) => (
-            <li key={g.id} className="border-t border-espresso/15">
+            <li key={g.id} className="border-t border-ink/15">
               <Link
                 to={`/treatments#${g.id}`}
                 onMouseEnter={() => setOn(i)}
@@ -79,7 +80,7 @@ function TreatmentList() {
                   <span className={`block font-display text-2xl leading-tight transition-transform duration-300 lg:text-[clamp(1.75rem,2.6vw,2.4rem)] ${on === i ? 'lg:translate-x-3' : ''}`}>
                     {g.name}
                   </span>
-                  <span className={`mt-1 block text-[0.95rem] text-umber transition-transform duration-300 ${on === i ? 'lg:translate-x-3' : ''}`}>{g.line}</span>
+                  <span className={`mt-1 block text-[0.95rem] text-soft transition-transform duration-300 ${on === i ? 'lg:translate-x-3' : ''}`}>{g.line}</span>
                 </span>
               </Link>
             </li>
@@ -107,7 +108,7 @@ function FeaturedResults() {
   // Never taller than about half the window, whatever the photo's shape.
   const width = `min(100%, ${((2 * result.w) / result.h * 56).toFixed(0)}svh)`
   return (
-    <section className="bg-blush/55">
+    <section className="bg-peach/60">
       <div className="page flex flex-col justify-center py-14 lg:min-h-[92svh] lg:py-10">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <h2 className="text-[clamp(1.9rem,3vw,2.75rem)] leading-tight">Before and after</h2>
@@ -120,9 +121,9 @@ function FeaturedResults() {
         <div className="mt-6 flex min-h-[15rem] items-center lg:min-h-[65svh]">
           <BeforeAfter key={result.id} result={result} width={width} />
         </div>
-        <p className="mt-5 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 text-umber">
+        <p className="mt-5 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 text-soft">
           Photos of our clients. Results vary from person to person.
-          <Link to="/results" className="link-line text-espresso">See all results</Link>
+          <Link to="/results" className="link-line text-ink">See all results</Link>
         </p>
       </div>
     </section>
@@ -151,14 +152,24 @@ export default function Home() {
 
       <figure className="mx-auto max-w-[52rem] px-5 pt-8 pb-24 text-center lg:pt-10 lg:pb-36">
         <blockquote className="text-[clamp(1.3rem,2.1vw,1.75rem)] leading-normal italic">“{REVIEW.text}”</blockquote>
-        <figcaption className="mt-5 text-umber">{REVIEW.name}</figcaption>
+        <figcaption className="mt-5 text-soft">{REVIEW.name}</figcaption>
       </figure>
 
-      <section className="border-t border-espresso/15">
+      <section className="page border-t border-copper pt-9 pb-20 lg:pb-28">
+        <div className="flex items-baseline justify-between gap-6">
+          <h2 className="text-[clamp(1.9rem,3vw,2.75rem)] leading-tight">From the shop</h2>
+          <Link to="/shop" className="link-line">See all</Link>
+        </div>
+        <ul className="mt-7 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 lg:gap-x-7">
+          {PRODUCTS.slice(0, 4).map((p) => <li key={p.slug}><ProductCard product={p} /></li>)}
+        </ul>
+      </section>
+
+      <section className="border-t border-ink/15">
         <h2 className="sr-only">Our clinics</h2>
         <div className="page grid md:grid-cols-2">
           {LOCATIONS.map((l, i) => (
-            <div key={l.id} className={`py-12 lg:py-16 ${i ? 'border-t border-espresso/15 md:border-t-0 md:border-l md:pl-16' : 'md:pr-16'}`}>
+            <div key={l.id} className={`py-12 lg:py-16 ${i ? 'border-t border-ink/15 md:border-t-0 md:border-l md:pl-16' : 'md:pr-16'}`}>
               <h3 className="text-3xl">{l.name}</h3>
               <p className="mt-3 leading-relaxed">{l.street}<br />{l.city}</p>
               <p className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
