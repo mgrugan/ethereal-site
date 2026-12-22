@@ -172,7 +172,7 @@ export default function ScrollFilm({ film, pace, screens = 5, beats, label }) {
     }
 
     const tick = (time) => {
-      if (!running) return
+      if (!running || !shade.current) return
       const dt = Math.min(0.05, last ? (time - last) / 1000 : 0.016)
       last = time
       raf = requestAnimationFrame(tick)
