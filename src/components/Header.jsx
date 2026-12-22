@@ -5,6 +5,7 @@ import WhatsApp from './WhatsApp.jsx'
 import { LINKS, LOCATIONS } from '../content/clinic.js'
 import { asset } from '../lib/asset.js'
 import { useBag } from '../lib/bag.js'
+import Mark from './Mark.jsx'
 
 const NAV = [
   ['/treatments', 'Treatments'],
@@ -77,7 +78,7 @@ export default function Header({ overlay }) {
             {NAV.map(([to, label]) => <NavLink key={to} to={to} className={nav}>{label}</NavLink>)}
             <MoreMenu links={EXTRA} />
             {count > 0 && <NavLink to="/bag" className={nav}>Bag ({count})</NavLink>}
-            <a href={LINKS.book} {...ext} className="btn">Book now</a>
+            <a href={LINKS.book} {...ext} className="btn"><Mark name="book" />Book now</a>
           </nav>
           <button type="button" className="-mr-3 min-h-11 px-3 xl:hidden" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
             {open ? 'Close' : 'Menu'}
@@ -100,7 +101,7 @@ export default function Header({ overlay }) {
             </nav>
           </div>
           <div className="mt-8">
-            <a href={LINKS.book} {...ext} className="btn w-full">Book an appointment</a>
+            <a href={LINKS.book} {...ext} className="btn w-full"><Mark name="book" />Book an appointment</a>
             <div className="mt-5 grid grid-cols-2 gap-x-4 text-[0.95rem]">
               {LOCATIONS.map((l) => (
                 <a key={l.id} href={`tel:${l.tel}`} className="py-1">

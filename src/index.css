@@ -50,32 +50,37 @@
   box-shadow: 0 1px 0 rgba(34, 34, 34, 0.07);
 }
 
-/* Buttons: slim, flat and quiet. The invisible ::after keeps them easy to tap. */
+/* Main buttons: a dark pill that warms to copper on the right, with a fine lit
+   edge, pale peach words and a small filled mark. One color everywhere. The
+   invisible ::after keeps them easy to tap. */
 .btn {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  height: 40px;
-  padding: 0 1.5rem;
+  height: 42px;
+  padding: 0 1.25rem 0 1rem;
   font-family: var(--font-display);
-  font-size: 0.9rem;
-  letter-spacing: 0.015em;
+  font-size: 0.95rem;
+  letter-spacing: 0.005em;
   white-space: nowrap;
-  color: #fff;
-  background: var(--color-copper-deep);
-  border: 1px solid var(--color-copper-deep);
+  color: #ffe0d0;
+  background:
+    linear-gradient(100deg, #1d1411 12%, #43261a 52%, #94502f) padding-box,
+    linear-gradient(100deg, #6b4130, #b5714c 50%, #ffc4a6) border-box;
+  border: 1.5px solid transparent;
   border-radius: 999px;
-  transition: background 0.25s, color 0.25s, border-color 0.25s;
+  transition: filter 0.25s, color 0.25s, background 0.25s, border-color 0.25s;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
-.btn::after { content: ""; position: absolute; inset: -5px 0; }
-.btn:hover { background: #94502d; border-color: #94502d; }
+.btn > svg { width: 1.15rem; height: 1.15rem; flex-shrink: 0; color: #ffbd9c; }
+.btn::after { content: ""; position: absolute; inset: -4px 0; }
+.btn:hover { filter: brightness(1.16); }
 /* An outline in whatever color the text around it is. */
-.btn-clear { color: inherit; background: transparent; border-color: currentColor; }
-.btn-clear:hover { color: #fff; background: var(--color-copper-deep); border-color: var(--color-copper-deep); }
+.btn-clear { padding: 0 1.4rem; color: inherit; background: transparent; border: 1px solid currentColor; }
+.btn-clear:hover { filter: none; color: #ffe0d0; background: #2a1a14; border-color: #b5714c; }
 
 /* Filters and tabs: plain words, a copper line under the chosen one. */
 .pick {

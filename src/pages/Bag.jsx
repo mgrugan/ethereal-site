@@ -3,6 +3,7 @@ import WhatsApp from '../components/WhatsApp.jsx'
 import { LOCATIONS } from '../content/clinic.js'
 import { asset } from '../lib/asset.js'
 import { setQuantity, useBag } from '../lib/bag.js'
+import Mark from '../components/Mark.jsx'
 
 const step = 'grid size-10 place-items-center text-lg hover:text-copper-deep'
 
@@ -13,7 +14,7 @@ export default function Bag() {
     return (
       <div className="page flex min-h-[55svh] flex-col items-start justify-center py-16">
         <h1 className="text-[clamp(2.2rem,4vw,3.5rem)] leading-tight">Your bag is empty</h1>
-        <Link to="/shop" className="btn mt-7">Go to the shop</Link>
+        <Link to="/shop" className="btn mt-7"><Mark name="bag" />Go to the shop</Link>
       </div>
     )
   }

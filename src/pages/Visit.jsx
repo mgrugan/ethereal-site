@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import WhatsApp from '../components/WhatsApp.jsx'
 import { CLINIC, LINKS, LOCATIONS } from '../content/clinic.js'
 import { asset } from '../lib/asset.js'
+import Mark from '../components/Mark.jsx'
 
 const ext = { target: '_blank', rel: 'noreferrer' }
 
@@ -27,7 +28,7 @@ export default function Visit() {
         ))}
       </div>
       <div className="mt-14 flex flex-wrap items-center gap-x-10 gap-y-5 border-t border-ink/15 pt-8">
-        <a href={LINKS.book} {...ext} className="btn">Book an appointment</a>
+        <a href={LINKS.book} {...ext} className="btn"><Mark name="book" />Book an appointment</a>
         <a href={`mailto:${CLINIC.email}`} className="link-line break-all">{CLINIC.email}</a>
         <WhatsApp />
         <Link to="/faqs" className="link-line">FAQs</Link>

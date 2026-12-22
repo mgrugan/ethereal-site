@@ -5,6 +5,7 @@ import { LINKS } from '../content/clinic.js'
 import { resultsFor } from '../content/results.js'
 import { TREATMENTS, groupById, treatmentBySlug } from '../content/treatments.js'
 import { asset } from '../lib/asset.js'
+import Mark from '../components/Mark.jsx'
 
 export default function Treatment() {
   const { slug } = useParams()
@@ -35,7 +36,7 @@ export default function Treatment() {
               </div>
             ))}
           </dl>
-          <a href={LINKS.book} target="_blank" rel="noreferrer" className="btn mt-8">Book an appointment</a>
+          <a href={LINKS.book} target="_blank" rel="noreferrer" className="btn mt-8"><Mark name="book" />Book an appointment</a>
         </div>
       </div>
 

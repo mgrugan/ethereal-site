@@ -5,6 +5,7 @@ import { postDate } from './Blog.jsx'
 import { LINKS } from '../content/clinic.js'
 import { POSTS } from '../content/posts.js'
 import { asset } from '../lib/asset.js'
+import Mark from '../components/Mark.jsx'
 
 // Each article is fetched when it is opened.
 const FILES = import.meta.glob('../content/posts/*.html', { query: '?raw', import: 'default' })
@@ -43,7 +44,7 @@ export default function Post() {
       <img src={asset(`img/blog/${slug}.webp`)} alt="" className="mt-8 max-h-[26rem] w-full object-cover object-[50%_25%]" />
       <div className="article mt-9 min-h-[40svh]" onClick={onClick} dangerouslySetInnerHTML={{ __html: html }} />
       <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-ink/15 pt-8">
-        <a href={LINKS.book} target="_blank" rel="noreferrer" className="btn">Book an appointment</a>
+        <a href={LINKS.book} target="_blank" rel="noreferrer" className="btn"><Mark name="book" />Book an appointment</a>
         <Link to="/blog" className="link-line">All articles</Link>
       </div>
     </article>

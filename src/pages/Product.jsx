@@ -6,6 +6,7 @@ import NotFound from './NotFound.jsx'
 import { productBySlug } from '../content/products.js'
 import { asset } from '../lib/asset.js'
 import { addToBag } from '../lib/bag.js'
+import Mark from '../components/Mark.jsx'
 
 function More({ name, children }) {
   return (
@@ -23,7 +24,7 @@ function Buy({ product: p }) {
   const [added, setAdded] = useState(false)
   return (
     <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
-      <button type="button" className="btn" onClick={() => { addToBag(p.slug); setAdded(true) }}>Add to bag</button>
+      <button type="button" className="btn" onClick={() => { addToBag(p.slug); setAdded(true) }}><Mark name="bag" />Add to bag</button>
       <span role="status" className={added ? '' : 'contents'}>
         {added && <Link to="/bag" className="link-line">Added. See your bag</Link>}
       </span>

@@ -9,6 +9,7 @@ import { PRODUCTS } from '../content/products.js'
 import { resultById } from '../content/results.js'
 import { GROUPS } from '../content/treatments.js'
 import { asset } from '../lib/asset.js'
+import Mark from '../components/Mark.jsx'
 
 const FEATURED = [
   ['Lip filler', 'lips-5'],
@@ -31,7 +32,7 @@ const BEATS = [
         <h1 className="max-w-[15ch] text-[clamp(2.5rem,4.6vw,4.5rem)] md:max-w-[21ch] leading-[1.04] tracking-[-0.015em]">
           Skin, face and body care led by a physician
         </h1>
-        <a href={LINKS.book} target="_blank" rel="noreferrer" className="btn self-start md:mb-3">Book an appointment</a>
+        <a href={LINKS.book} target="_blank" rel="noreferrer" className="btn self-start md:mb-3"><Mark name="book" />Book an appointment</a>
       </div>
     ),
   },
