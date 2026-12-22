@@ -5,7 +5,7 @@ The walk through the clinic was made from the clinic's own photos of the storefr
 It is stored as a set of still pictures, not a video, so nothing buffers on a phone:
 
 - `public/film/wide`: 2560 x 1440, for computers
-- `public/film/tall`: 720 x 1280, for phones. The opening shows more sky and pavement so the whole sign fits.
+- `public/film/tall`: 1080 x 1920, for phones. The opening shows more sky and pavement so the whole sign fits.
 
 Only one of the two sets is downloaded.
 
